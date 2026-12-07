@@ -517,36 +517,40 @@ The existing financial screening decisions are preserved during geospatial integ
 
 ## 8. Solidity Smart Contract Asset Registry
 
-The Solidity component demonstrates simplified on-chain property asset registration logic.
+The Solidity component demonstrates simplified on-chain property asset registration and preliminary screening logic.
 
-File:
+**File:**
 
 `contracts/RWAPropertyToken.sol`
 
-Compiler requirement:
+**Compiler requirement:**
 
-`Solidity ^0.8.20`
+Solidity ^0.8.20
 
 ### Contract Features
 
 **Administrator Access Control**
 
-Only the ecosystem administrator can register property assets through the administrative access modifier.
+Only the ecosystem administrator can execute property registration through the `onlyAdmin` access-control modifier.
 
 **Geographic-Risk Screening Gate**
 
-Properties with an illustrative zoning/geographic risk score of 4 or higher are rejected by the contract.
+Properties with an illustrative zoning/geographic risk score of 4 or higher are rejected by the contract. The rejection is recorded through an `AssetRejected` event, and the property is not added to the asset registry.
 
 **Duplicate Property Protection**
 
-Previously registered property identifiers cannot be registered again.
+The contract checks whether a property identifier has already been registered before allowing another registration under the same identifier.
 
 **Token-Quantity Validation**
 
-The contract checks that the proposed token quantity corresponds to the property value using the GHS 100 baseline.
+The contract validates the proposed token quantity against the illustrative GHS 100 denomination.
 
-$$\text{Expected Tokens} = \frac{\text{Property Value (GHS)}}{100}$$
+\[
+\text{Expected Tokens} =
+\frac{\text{Property Market Value (GHS)}}{100}
+\]
 
+The calculation uses Solidity integer division.
 
 **Asset Registration**
 
@@ -554,8 +558,10 @@ Properties passing the prototype screening and validation conditions are recorde
 
 ### Smart Contract Events
 
-- `AssetRegistered`
-- `AssetRejected`
+- `AssetRegistered`: Emitted when an eligible property is successfully registered.
+- `AssetRejected`: Emitted when a property fails the high-risk screening condition.
+
+Incorrect token quantities and other failed validation conditions trigger transaction reversion rather than an `AssetRejected` event.
 
 ### Contract Testing
 
@@ -567,10 +573,17 @@ The contract was compiled using Solidity 0.8.20 and tested locally in Remix VM.
 | PROP-005 | Rejection of high-risk property | Passed |
 | PROP-006 | Rejection of incorrect token quantity | Passed |
 
-PROP-006 is an additional test-case identifier used to demonstrate token-quantity validation. It is not part of the five-property illustrative portfolio.
-The tests demonstrate the basic registration, rejection and token-quantity validation logic.
+PROP-006 is an additional test-case identifier and is not part of the five-property illustrative portfolio.
 
-**Important:** The contract has not been deployed to a public blockchain. It does not currently implement ERC-20 or ERC-721 standards, actual token minting, token transfers or regulated security-token functionality. The tests are not a professional smart-contract security audit.
+The tests demonstrate the basic registration, screening, rejection and token-quantity validation logic.
+
+### Important Limitations
+
+The contract has not been deployed to a public blockchain. It does not currently implement ERC-20 or ERC-721 standards, actual token minting, token transfers or regulated security-token functionality.
+
+The contract records preliminary asset-screening information. It does not establish legal property ownership, regulatory approval or enforceable property-backed securities.
+
+The tests represent basic functional testing and do not constitute a professional smart-contract security audit.
 
 ---
 
