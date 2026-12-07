@@ -567,6 +567,7 @@ The contract was compiled using Solidity 0.8.20 and tested locally in Remix VM.
 | PROP-005 | Rejection of high-risk property | Passed |
 | PROP-006 | Rejection of incorrect token quantity | Passed |
 
+PROP-006 is an additional test-case identifier used to demonstrate token-quantity validation. It is not part of the five-property illustrative portfolio.
 The tests demonstrate the basic registration, rejection and token-quantity validation logic.
 
 **Important:** The contract has not been deployed to a public blockchain. It does not currently implement ERC-20 or ERC-721 standards, actual token minting, token transfers or regulated security-token functionality. The tests are not a professional smart-contract security audit.
@@ -574,6 +575,8 @@ The tests demonstrate the basic registration, rejection and token-quantity valid
 ---
 
 ## 9. Repository Structure
+
+The repository is organised into directories for the smart contract, property data, Google Earth Engine source scripts, Jupyter notebooks and analytical outputs.
 
 ```text
 rwa-realestate-analytics/
@@ -583,6 +586,11 @@ rwa-realestate-analytics/
 │
 ├── data/
 │   └── rwa_tokenized_portfolio.csv
+│
+├── earth_engine/
+│   ├── README.md
+│   ├── RWA_Future_Coastal_Extraction.js
+│   └── RWA_Geospatial_Master_Analysis.js
 │
 ├── notebooks/
 │   ├── rwa_pipeline.ipynb
@@ -595,21 +603,23 @@ rwa-realestate-analytics/
 │   ├── rwa_coastal_linkage.csv
 │   ├── rwa_coastal_evidence_table.csv
 │   ├── rwa_portfolio_with_coastal_evidence.csv
-│   │
+│   ├── rwa_landcover_evidence_table.csv
+│   ├── rwa_landcover_100m_comparison.png
+│   ├── rwa_landcover_300m_comparison.png
+│   ├── rwa_elevation_evidence_table.csv
+│   ├── rwa_geospatial_context_profile.csv
+│   ├── rwa_integrated_underwriting_evidence.csv
 │   ├── rwa_jrc_rp100_flood_buffer_evidence.csv
 │   ├── rwa_jrc_rp100_flood_evidence_clean.csv
 │   ├── rwa_master_geospatial_underwriting_with_jrc_flood.csv
 │   ├── rwa_master_geospatial_underwriting_complete.csv
-│   │
 │   ├── rwa_wri_coastal_flood_evidence.csv
 │   ├── rwa_wri_coastal_flood_evidence_clean.csv
 │   ├── rwa_wri_coastal_flood_evidence_wide.csv
-│   │
 │   ├── rwa_wri_future_coastal_flood_evidence.csv
 │   ├── rwa_wri_future_coastal_flood_evidence_clean.csv
 │   ├── rwa_wri_future_scenario_summary.csv
 │   ├── rwa_wri_future_property_scenario_comparison.csv
-│   │
 │   ├── rwa_wri_coastal_sensitivity_evidence.csv
 │   ├── rwa_wri_coastal_sensitivity_evidence_clean.csv
 │   ├── rwa_wri_all_future_scenarios.csv
@@ -619,13 +629,16 @@ rwa-realestate-analytics/
 └── requirements.txt
 ```
 
-The Google Earth Engine Code Editor scripts are maintained separately in the Earth Engine repository:
+### Google Earth Engine Source Scripts
+
+The Google Earth Engine JavaScript source files are maintained in the GitHub repository under `earth_engine/`.
+
+The original working scripts are also maintained in the Google Earth Engine repository:
 
 `users/WalkerBill/rwa_geospatial_underwriting`
 
-The CSV exports generated through Earth Engine are stored in the GitHub `outputs/` folder.
+The Earth Engine scripts support the extraction and analysis of environmental and flood-hazard datasets. Their exported analytical results are published in the GitHub `outputs/` directory where applicable.
 
----
 
 ## 10. Technology Stack
 
@@ -671,12 +684,6 @@ cd rwa-realestate-analytics
 pip install -r requirements.txt
 ```
 
-For the extended SRTM raster and terrain-analysis sections, ensure Rasterio and SciPy are installed:
-
-```bash
-pip install rasterio scipy
-```
-
 ### 11.3 Launch Jupyter Notebook
 
 ```bash
@@ -685,7 +692,7 @@ jupyter notebook
 
 ### 11.4 Run the Python Pipeline
 
-Open:
+Open the updated Jupyter Notebook:
 
 `notebooks/rwa_pipeline_updated.ipynb`
 
@@ -699,7 +706,13 @@ The principal local workflow includes:
 6. Load and integrate the exported JRC and WRI flood datasets.
 7. Generate the integrated master and scenario-comparison outputs.
 
-The Google Earth Engine extraction workflows are maintained separately. An active internet connection and suitable access to Google Earth Engine and the respective source datasets are required to reproduce those retrieval operations.
+#### Source Data Requirements
+
+Some original raster inputs and environmental datasets are not bundled in the GitHub repository. To reproduce the complete land-cover, elevation and flood-analysis workflows, users may need to retrieve the relevant source datasets from the providers identified in this README or run the corresponding Google Earth Engine extraction scripts.
+
+Previously generated analytical CSV files and visual outputs are published in the `outputs/` directory.
+
+The Google Earth Engine extraction workflows are maintained separately. Reproducing these retrieval operations requires an active internet connection, appropriate access to the Google Earth Engine Code Editor and availability of the respective source datasets.
 
 ### 11.5 Solidity Contract Testing
 
