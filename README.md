@@ -545,10 +545,8 @@ The contract checks whether a property identifier has already been registered be
 
 The contract validates the proposed token quantity against the illustrative GHS 100 denomination.
 
-\[
-\text{Expected Tokens} =
-\frac{\text{Property Market Value (GHS)}}{100}
-\]
+$$\text{Expected Tokens} = \frac{\text{Property Market Value (GHS)}}{100}$$
+
 
 The calculation uses Solidity integer division.
 
