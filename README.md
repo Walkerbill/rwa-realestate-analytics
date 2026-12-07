@@ -356,7 +356,7 @@ This produces 20 property-buffer observations.
 
 #### River-Flood Screening Summary
 
-| Property | First Buffer with Mapped Flood-Depth Pixels | Maximum Reported Depth |
+| Property | Smallest Tested Buffer Containing Mapped Flood-Depth Pixels | Maximum Reported Depth |
 |---|---:|---:|
 | PROP-001 – Airport Residential | 5,000 m | 1.0 m |
 | PROP-002 – Cape Coast | 3,000 m | 1.0 m |
@@ -433,7 +433,7 @@ Three sea-level projection percentiles are examined:
 
 The median-projection analysis produces:
 
-**2 × 3 × 2 = 12** future scenario combinations.
+**2 × 3 × 2 = 12**
 
 future scenario combinations.
 
@@ -441,7 +441,7 @@ Five properties and three buffer distances are evaluated for every scenario, res
 
 The sensitivity analysis covers the 5th and 95th percentiles:
 
-**2 × 3 × 2 × 2 = 24** sensitivity scenario combinations, resulting in 360 observations.
+**2 × 3 × 2 × 2 = 24** 
 
 sensitivity scenario combinations, resulting in 360 additional observations.
 
