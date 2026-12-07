@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -10,11 +11,14 @@ pragma solidity ^0.8.20;
  * assets for a potential tokenization workflow.
  *
  * @dev
- * This contract does NOT implement an ERC-20, ERC-721, or
+ * This contract does NOT implement ERC-20, ERC-721, or a
  * regulated security token.
  *
- * It demonstrates how a simplified underwriting decision can
- * be validated and recorded on-chain.
+ * It demonstrates how simplified property underwriting and
+ * geographic-risk screening decisions can be validated
+ * and recorded on-chain.
+ *
+ * No actual tokens are minted or transferred.
  */
 contract RWAPropertyToken {
 
@@ -22,12 +26,11 @@ contract RWAPropertyToken {
     // MODEL PARAMETERS
     // ========================================================
 
-    // Properties with risk score >= 4 fail screening.
+    // Properties with risk scores >= 4 fail screening.
     uint8 public constant HIGH_RISK_THRESHOLD = 4;
 
-    // Illustrative token denomination.
+    // Illustrative denomination: one theoretical token = GHS 100.
     uint256 public constant TOKEN_PRICE_GHS = 100;
-
 
     // ========================================================
     // PROPERTY ASSET STRUCTURE
@@ -48,13 +51,12 @@ contract RWAPropertyToken {
         bool isEligible;
     }
 
-
     // ========================================================
     // ADMINISTRATOR
     // ========================================================
 
+    // The address deploying the contract becomes the administrator.
     address public immutable ecosystemAdmin;
-
 
     // ========================================================
     // ASSET REGISTRY
@@ -62,7 +64,6 @@ contract RWAPropertyToken {
 
     mapping(string => PropertyAsset)
         public tokenizedProperties;
-
 
     // ========================================================
     // EVENTS
@@ -81,7 +82,6 @@ contract RWAPropertyToken {
         string reason
     );
 
-
     // ========================================================
     // ACCESS CONTROL
     // ========================================================
@@ -96,7 +96,6 @@ contract RWAPropertyToken {
         _;
     }
 
-
     // ========================================================
     // CONSTRUCTOR
     // ========================================================
@@ -106,39 +105,74 @@ contract RWAPropertyToken {
         ecosystemAdmin = msg.sender;
     }
 
-
     // ========================================================
-    // PROPERTY REGISTRATION & SCREENING
+    // PROPERTY REGISTRATION AND SCREENING
     // ========================================================
 
     /**
      * @notice
-     * Screens and registers an eligible property asset.
+     * Validates and registers an eligible property asset.
      *
      * @dev
-     * The contract independently checks:
+     * The contract checks:
      *
-     * 1. Whether the property already exists
-     * 2. Whether the risk score passes the screening threshold
-     * 3. Whether the proposed token quantity matches the
-     *    valuation model
+     * 1. Property ID and location are not empty.
+     * 2. Market value is greater than zero.
+     * 3. Risk score is between 1 and 5.
+     * 4. Property ID has not already been registered.
+     * 5. Geographic-risk screening threshold is satisfied.
+     * 6. Property value is divisible by the token denomination.
+     * 7. Proposed token quantity matches the valuation model.
      *
-     * This is a registry/screening prototype and does not
-     * constitute legal, regulatory or investment approval.
+     * This is a research and technical prototype.
+     * It does not issue actual blockchain tokens.
      */
+
     function registerPropertyAsset(
         string memory _id,
         string memory _location,
         uint256 _valueGHS,
         uint8 _riskScore,
-        uint256 _tokensToIssue
+        uint256 _proposedTokenQuantity
     )
         external
         onlyAdmin
     {
 
         // ----------------------------------------------------
-        // 1. Prevent duplicate property registration
+        // 1. VALIDATE PROPERTY IDENTIFICATION
+        // ----------------------------------------------------
+
+        require(
+            bytes(_id).length > 0,
+            "Property ID cannot be empty"
+        );
+
+        require(
+            bytes(_location).length > 0,
+            "Location cannot be empty"
+        );
+
+        // ----------------------------------------------------
+        // 2. VALIDATE MARKET VALUE
+        // ----------------------------------------------------
+
+        require(
+            _valueGHS > 0,
+            "Market value must be greater than zero"
+        );
+
+        // ----------------------------------------------------
+        // 3. VALIDATE GEOGRAPHIC RISK SCORE
+        // ----------------------------------------------------
+
+        require(
+            _riskScore >= 1 && _riskScore <= 5,
+            "Risk score must be between 1 and 5"
+        );
+
+        // ----------------------------------------------------
+        // 4. PREVENT DUPLICATE PROPERTY REGISTRATION
         // ----------------------------------------------------
 
         require(
@@ -146,9 +180,8 @@ contract RWAPropertyToken {
             "Property already registered"
         );
 
-
         // ----------------------------------------------------
-        // 2. Risk screening gate
+        // 5. GEOGRAPHIC-RISK SCREENING GATE
         // ----------------------------------------------------
 
         if (_riskScore >= HIGH_RISK_THRESHOLD) {
@@ -159,36 +192,44 @@ contract RWAPropertyToken {
                 "Asset failed prototype geospatial risk screening"
             );
 
+            // Rejected properties are not registered.
             return;
         }
 
+        // ----------------------------------------------------
+        // 6. VALIDATE TOKEN DENOMINATION
+        // ----------------------------------------------------
+        //
+        // One theoretical token represents GHS 100.
+        // The property value must divide exactly by 100.
+        //
+        // This prevents fractional-token calculations
+        // through integer division.
+        // ----------------------------------------------------
+
+        require(
+            _valueGHS % TOKEN_PRICE_GHS == 0,
+            "Property value must be divisible by token denomination"
+        );
 
         // ----------------------------------------------------
-        // 3. Calculate expected token quantity
-        // ----------------------------------------------------
-        //
-        // For eligible assets, the prototype currently uses
-        // the market value directly.
-        //
-        // 1 token = GHS 100
+        // 7. CALCULATE EXPECTED TOKEN QUANTITY
         // ----------------------------------------------------
 
         uint256 expectedTokens =
             _valueGHS / TOKEN_PRICE_GHS;
 
-
         // ----------------------------------------------------
-        // 4. Validate token quantity
+        // 8. VALIDATE PROPOSED TOKEN QUANTITY
         // ----------------------------------------------------
 
         require(
-            _tokensToIssue == expectedTokens,
+            _proposedTokenQuantity == expectedTokens,
             "Token quantity does not match valuation model"
         );
 
-
         // ----------------------------------------------------
-        // 5. Register asset
+        // 9. REGISTER ELIGIBLE PROPERTY
         // ----------------------------------------------------
 
         tokenizedProperties[_id] = PropertyAsset({
@@ -201,20 +242,19 @@ contract RWAPropertyToken {
 
             zoningRiskScore: _riskScore,
 
-            totalTokensEligible: _tokensToIssue,
+            totalTokensEligible: _proposedTokenQuantity,
 
             isEligible: true
         });
 
-
         // ----------------------------------------------------
-        // 6. Emit registration event
+        // 10. EMIT SUCCESSFUL REGISTRATION EVENT
         // ----------------------------------------------------
 
         emit AssetRegistered(
             _id,
             _valueGHS,
-            _tokensToIssue,
+            _proposedTokenQuantity,
             true
         );
     }
