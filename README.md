@@ -55,7 +55,7 @@ The project particularly explores the intersection of **Geography, Regional Plan
 
 ## 3. Project Architecture
 
-### ### 3.1 Overall Underwriting Architecture
+### 3.1 Overall Underwriting Architecture
 
 The project combines financial underwriting and geospatial analysis as two complementary analytical streams. The financial stream evaluates property economics and theoretical token quantities, while the geospatial stream examines environmental, terrain and flood-related evidence. Their outputs are brought together to support integrated property screening.
 
