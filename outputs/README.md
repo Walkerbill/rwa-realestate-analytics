@@ -191,8 +191,7 @@ The results provide preliminary topographic context for the sample locations.
 
 JRC 100-year river-flood depth observations were examined within four buffer distances.
 
-Modelled flood-depth pixels were detected in the surrounding areas of four illustrative properties within the tested 5 km search radius. No corresponding pixels were detected around the Kumasi sample location within that radius.
-
+At least one mapped flood-depth pixel was detected within the 5 km buffer around four of the five illustrative property locations. No corresponding pixels were detected around the Kumasi sample location within the tested radius.
 The retrieved maximum depth in the buffers containing mapped observations was 1.0 m.
 
 These are surrounding-area observations, not measurements of inundation at verified property boundaries.
@@ -205,7 +204,7 @@ No positive modelled coastal inundation depth was detected in the sampled pixels
 
 ### 4.5 Future Coastal-Flood Assessment
 
-The future scenario analysis examined RCP4.5 and RCP8.5 for 2030, 2050 and 2080, with different subsidence settings and sea-level projection percentiles.
+The future scenario analysis examined the 100-year coastal-flood return period under RCP4.5 and RCP8.5 for 2030, 2050 and 2080, using different subsidence settings and the 5th-, 50th- and 95th-percentile sea-level projections.
 
 The 540 combined future observations reported valid model coverage with no positive modelled coastal inundation depth detected within the tested buffers.
 
