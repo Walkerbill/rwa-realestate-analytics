@@ -55,48 +55,50 @@ The project particularly explores the intersection of **Geography, Regional Plan
 
 ## 3. Project Architecture
 
-### 3.1 Overall Underwriting Architecture
+### ### 3.1 Overall Underwriting Architecture
 
-```text
-                  PHYSICAL REAL-ESTATE ASSET
-                              |
-                              v
-                    PROPERTY INFORMATION
-                   Value / Rent / Location
-                              |
-                              v
-                 GEOSPATIAL EVIDENCE PIPELINE
-                              |
-             +----------------+----------------+
-             |                |                |
-             v                v                v
-        Coastal Change    Land Cover      Elevation &
-          Analysis         Analysis      Terrain Analysis
-             |                |                |
-             +----------------+----------------+
-                              |
-                              v
-                    FLOOD EXPOSURE ANALYSIS
-                              |
-                   +----------+----------+
-                   |                     |
-                   v                     v
-              River Floods          Coastal Floods
-                   |                     |
-                   +----------+----------+
-                              |
-                              v
-                 INTEGRATED EVIDENCE DATASET
-                              |
-                              v
-                   FINANCIAL UNDERWRITING
-                              |
-                              v
-                     RWA SCREENING
-                              |
-                              v
-                SOLIDITY ASSET REGISTRY
-                     (PROTOTYPE)
+The project combines financial underwriting and geospatial analysis as two complementary analytical streams. The financial stream evaluates property economics and theoretical token quantities, while the geospatial stream examines environmental, terrain and flood-related evidence. Their outputs are brought together to support integrated property screening.
+
+```mermaid
+flowchart TB
+    A["PHYSICAL REAL-ESTATE ASSET<br/>(Illustrative property record)"]
+    B["PROPERTY INFORMATION<br/>Market value • Annual rental income<br/>Location • Coordinates • Initial risk assumptions"]
+
+    A --> B
+
+    B --> C["FINANCIAL UNDERWRITING STREAM"]
+    B --> D["GEOSPATIAL EVIDENCE STREAM"]
+
+    subgraph FINANCIAL["FINANCIAL ANALYSIS"]
+        C --> C1["Gross Rental Yield"]
+        C --> C2["Risk-Adjusted Property Valuation"]
+        C --> C3["Theoretical Token Quantity"]
+    end
+
+    subgraph GEOSPATIAL["GEOSPATIAL AND ENVIRONMENTAL ANALYSIS"]
+        D --> D1["Coastal-Change Analysis"]
+        D --> D2["Land-Cover Analysis"]
+        D --> D3["Elevation and Terrain Analysis"]
+        D --> D4["River-Flood Evidence"]
+        D --> D5["Historical and Future Coastal-Flood Evidence"]
+    end
+
+    C1 --> E["INTEGRATED PROPERTY EVIDENCE DATASET"]
+    C2 --> E
+    C3 --> E
+    D1 --> E
+    D2 --> E
+    D3 --> E
+    D4 --> E
+    D5 --> E
+
+    E --> F["PROTOTYPE RWA SCREENING AND REVIEW"]
+    F --> G["SOLIDITY ASSET REGISTRY<br/>(Prototype registration logic)"]
+```
+
+Financial underwriting and geospatial analysis provide complementary evidence for preliminary real-estate RWA screening. The integrated dataset brings together the relevant property-level financial and geospatial information.
+
+Future coastal-flood scenarios are maintained in separate datasets to preserve their multiple climate, year, projection-percentile and subsidence combinations without unnecessarily duplicating property records in the five-property master dataset.
 ```
 
 ### 3.2 Analytical Layers
@@ -120,7 +122,7 @@ The geospatial measurements are maintained as evidence indicators. They are not 
 
 The initial portfolio consists of five simulated real-estate listings located in Accra, Cape Coast and Kumasi, Ghana.
 
-| Property ID | Location | Market Value (GHS) | Gross Yield (%) | Risk Score | Risk-Adjusted Value (GHS) | Eligible Tokens |
+| Property ID | Location | Market Value (GHS) | Gross Yield (%) | Risk Score | Risk-Adjusted Value (GHS) | Theoretical Eligible Token Quantity |
 |---|---|---:|---:|---:|---:|---:|
 | PROP-001 | Airport Residential, Accra | 5,000,000 | 7.00 | 1 | 5,000,000 | 50,000 |
 | PROP-002 | Cape Coast (Near UCC) | 1,200,000 | 7.00 | 2 | 1,200,000 | 12,000 |
