@@ -99,7 +99,7 @@ flowchart TB
 Financial underwriting and geospatial analysis provide complementary evidence for preliminary real-estate RWA screening. The integrated dataset brings together the relevant property-level financial and geospatial information.
 
 Future coastal-flood scenarios are maintained in separate datasets to preserve their multiple climate, year, projection-percentile and subsidence combinations without unnecessarily duplicating property records in the five-property master dataset.
-```
+
 
 ### 3.2 Analytical Layers
 
